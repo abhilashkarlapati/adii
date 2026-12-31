@@ -1,83 +1,72 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURELIA — Atelier of Architecture &amp; Timeless Objects</title>
-  <meta name="description" content="AURELIA blends classical architectural permanence with contemporary UI and spatial clarity. Est. 1928 in Milan & Zürich." />
+  <title>ATELIER AURELIA — Classic Craft, Modern Architecture</title>
+  <meta name="description" content="Atelier Aurelia is a multidisciplinary architecture and interior design studio uniting classical proportion with modern spatial clarity." />
+
+  <!-- Classic Editorial Serif & Modern Geometric Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient grain overlay for tactile paper feel -->
+  <!-- Subtle ambient grain overlay for tactile classic print feel -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- Reading progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Aurelia Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="34" height="34" rx="17" stroke="currentColor" stroke-width="1.2" />
-            <path d="M18 7.5L26.5 26.5H23.2L20.9 21.1H15.1L12.8 26.5H9.5L18 7.5ZM19.8 18.4L18 14L16.2 18.4H19.8Z" fill="currentColor" />
-            <circle cx="18" cy="24.2" r="1.3" fill="var(--accent)" />
-          </svg>
-        </span>
+      <a href="#top" class="brand" aria-label="Atelier Aurelia Home">
+        <span class="brand-monogram" aria-hidden="true">A</span>
         <span class="brand-text">
-          <span class="brand-name">AURELIA</span>
-          <span class="brand-sub">ATELIER · EST. 1928</span>
+          <span class="brand-name">ATELIER AURELIA</span>
+          <span class="brand-sub">EST. MCMXCVIII · ZURICH &amp; MILAN</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#manifesto">Philosophy</a>
-        <a href="#collection">Collection</a>
-        <a href="#materials">Materials</a>
-        <a href="#journal">Journal</a>
-        <a href="#inquire">Inquire</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#works">Works</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#materials">Materiality</a>
+        <a href="#journal">Press</a>
       </nav>
 
       <div class="header-actions">
-        <div class="live-clock-pill" title="Live Milan Studio Time">
+        <div class="live-clock" title="Live Studio Time">
           <span class="status-dot" aria-hidden="true"></span>
-          <span class="clock-city">MILAN</span>
-          <time id="navClock" class="clock-time">--:--</time>
+          <span id="studioClock" class="mono">--:--:--</span>
         </div>
 
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Alabaster / Obsidian theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between Classic Light and Modern Dark theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">◐</span>
+          <span class="theme-label" id="themeLabel">Modern Dark</span>
         </button>
 
-        <button class="selection-btn" id="openSelectionBtn" type="button" aria-label="Open saved selection">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span class="selection-label">Dossier</span>
-          <span class="selection-badge" id="selectionCount">0</span>
+        <button class="btn btn-primary btn-sm" id="openDrawerBtn" type="button">
+          Inquire
         </button>
 
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Drawer -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#manifesto">Philosophy</a>
-      <a href="#collection">Collection</a>
-      <a href="#materials">Materials</a>
-      <a href="#journal">Journal</a>
-      <a href="#inquire">Inquire</a>
+      <a href="#works" class="mobile-link">Works</a>
+      <a href="#philosophy" class="mobile-link">Philosophy</a>
+      <a href="#materials" class="mobile-link">Materiality</a>
+      <a href="#journal" class="mobile-link">Press</a>
+      <button class="btn btn-primary" id="mobileInquireBtn" type="button">Book Private Consultation</button>
     </div>
   </header>
 
@@ -87,446 +76,465 @@
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="eyebrow">
-            <span class="roman">NO. IV</span>
-            <span class="hairline-sep" aria-hidden="true"></span>
-            <span>CLASSIC PROPORTION · MODERN FORM</span>
+            <span class="eyebrow-line"></span>
+            <span class="mono">ARCHITECTURE · INTERIORS · OBJECTS</span>
           </div>
 
           <h1 class="hero-title">
-            Where Classical <em>Permanence</em> Meets Modern Clarity.
+            Timeless <em>Proportion</em>,<br />
+            Modern <em>Clarity</em>.
           </h1>
 
           <p class="hero-lead">
-            Aurelia is an architectural and collectible design atelier crafting quiet stone pavilions, sculpted brass lighting, and heirloom furniture built to outlast trends.
+            We craft quiet, luminous architecture where classical stone geometry meets contemporary minimalism—spaces designed to age with grace across generations.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#collection" class="btn btn-primary">
-              <span>Explore Collection</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 5l7 7-7 7"></path>
-              </svg>
+            <a href="#works" class="btn btn-primary">
+              Explore Selected Works
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#inquire" class="btn btn-ghost">Book Private Viewing</a>
+            <button class="btn btn-ghost" id="heroConsultBtn" type="button">
+              Private Consultation
+            </button>
           </div>
 
-          <dl class="hero-metrics">
-            <div class="metric">
-              <dt>Heritage</dt>
-              <dd>98 Years</dd>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-num serif" data-count="48">0</span>
+              <span class="meta-label">Built Commissions</span>
             </div>
-            <div class="metric">
-              <dt>Commissions</dt>
-              <dd>142 Works</dd>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-num serif" data-count="14">0</span>
+              <span class="meta-label">Design Honors</span>
             </div>
-            <div class="metric">
-              <dt>Ateliers</dt>
-              <dd>Milan · Zürich · Tokyo</dd>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-num serif" data-count="28">0</span>
+              <span class="meta-label">Years of Craft</span>
             </div>
-          </dl>
+          </div>
         </div>
 
-        <figure class="hero-visual reveal">
-          <div class="hero-frame">
-            <img src="assets/hero-architecture.jpg" alt="Villa Solis Courtyard blending classical travertine stone arches with a modern glass pavilion" />
-            <div class="hero-glass-card">
-              <div class="glass-meta">
-                <span class="glass-tag">Featured Commission · 2026</span>
-                <strong>Villa Solis Courtyard</strong>
-                <span>Lake Como, Italy · Travertine &amp; Bronze</span>
+        <div class="hero-visual reveal reveal-delay-1">
+          <figure class="hero-frame">
+            <img
+              src="assets/hero-pavilion.jpg"
+              alt="Sunlit classical limestone pavilion with modern floor-to-ceiling glass and reflecting pool"
+              class="hero-img"
+              id="heroParallaxImg"
+            />
+            <figcaption class="hero-floating-card glass">
+              <div class="floating-card-top">
+                <span class="mono tag">FEATURED · NO. 01</span>
+                <span class="mono coords">46.0037° N, 8.9511° E</span>
               </div>
-              <button class="glass-inspect-btn" type="button" data-inspect="villa-solis" aria-label="Inspect Villa Solis Courtyard">
-                Inspect
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M7 17L17 7M9 7h8v8"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <figcaption class="visual-caption">
-            <span>FIG. 01 — COLONNADE &amp; REFLECTING BASIN</span>
-            <span>45°59′N 9°15′E</span>
-          </figcaption>
-        </figure>
+              <div class="floating-card-title serif">Villa Solis Pavilion</div>
+              <div class="floating-card-sub">Lake Lugano · Travertine &amp; Frameless Glass</div>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Philosophy / Manifesto Section -->
-    <section class="section manifesto-section" id="manifesto">
+    <!-- Classical Architectural Rule Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ROMAN TRAVERTINE</span><span class="sep">✦</span>
+        <span>VENETIAN PLASTER</span><span class="sep">✦</span>
+        <span>FLUTED SMOKED OAK</span><span class="sep">✦</span>
+        <span>BRUSHED BRONZE</span><span class="sep">✦</span>
+        <span>NATURAL DAYLIGHT</span><span class="sep">✦</span>
+        <span>CLASSICAL PROPORTION</span><span class="sep">✦</span>
+        <span>ROMAN TRAVERTINE</span><span class="sep">✦</span>
+        <span>VENETIAN PLASTER</span><span class="sep">✦</span>
+        <span>FLUTED SMOKED OAK</span><span class="sep">✦</span>
+        <span>BRUSHED BRONZE</span><span class="sep">✦</span>
+        <span>NATURAL DAYLIGHT</span><span class="sep">✦</span>
+        <span>CLASSICAL PROPORTION</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Selected Works Portfolio -->
+    <section class="section" id="works">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-index">I. THE PHILOSOPHY</span>
-          <h2 class="section-title">Restraint is the highest form of <em>ornament</em>.</h2>
-        </div>
-
-        <div class="manifesto-grid">
-          <div class="manifesto-lead reveal">
-            <p class="dropcap">
-              Founded in Milan nearly a century ago, Aurelia bridges the discipline of classical European stonework with the clarity of contemporary spatial engineering. Every arch, bevel, and surface is calibrated to age gracefully with light, touch, and time.
-            </p>
-            <blockquote class="editorial-quote">
-              “A truly modern room does not reject history—it distills centuries of proportion into a single effortless breath.”
-              <cite>— Lorenzo Valeri, Principal Architect</cite>
-            </blockquote>
-          </div>
-
-          <div class="pillars-grid reveal">
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <span class="pillar-num">01</span>
-                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-                  <rect x="4" y="4" width="24" height="24"></rect>
-                  <line x1="19" y1="4" x2="19" y2="28"></line>
-                  <line x1="19" y1="18" x2="28" y2="18"></line>
-                  <path d="M4 28A24 24 0 0 1 28 4" stroke-dasharray="2 2"></path>
-                </svg>
-              </div>
-              <h3>Classical Proportion</h3>
-              <p>Rooted in Vitruvian symmetry and golden-section ratios, ensuring visual calm across every elevation and silhouette.</p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <span class="pillar-num">02</span>
-                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-                  <circle cx="16" cy="16" r="11"></circle>
-                  <circle cx="16" cy="16" r="5"></circle>
-                  <line x1="16" y1="2" x2="16" y2="30"></line>
-                </svg>
-              </div>
-              <h3>Living Materials</h3>
-              <p>Unlacquered brass, honed Roman travertine, and kiln-smoked walnut chosen specifically for the patina they earn over decades.</p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-top">
-                <span class="pillar-num">03</span>
-                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
-                  <polygon points="16,3 29,11 29,21 16,29 3,21 3,11"></polygon>
-                  <line x1="16" y1="3" x2="16" y2="29"></line>
-                  <line x1="3" y1="11" x2="29" y2="21"></line>
-                </svg>
-              </div>
-              <h3>Modern Precision</h3>
-              <p>Invisible acoustic glazing, CNC-milled bronze joinery, and circadian architectural lighting seamlessly embedded in heritage forms.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Collection Section -->
-    <section class="section collection-section" id="collection">
-      <div class="container">
-        <div class="collection-header reveal">
           <div>
-            <span class="section-index">II. CURATED ARCHIVE</span>
-            <h2 class="section-title">Selected Works &amp; <em>Objects</em></h2>
+            <span class="section-index mono">01 / PORTFOLIO</span>
+            <h2 class="section-title">Selected <em>Works</em></h2>
           </div>
 
-          <div class="collection-controls">
-            <div class="filter-bar" role="tablist" aria-label="Filter collection by category">
-              <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="pill-count">6</span></button>
-              <button class="filter-pill" type="button" data-filter="architecture" role="tab" aria-selected="false">Architecture <span class="pill-count">2</span></button>
-              <button class="filter-pill" type="button" data-filter="furniture" role="tab" aria-selected="false">Furniture <span class="pill-count">2</span></button>
-              <button class="filter-pill" type="button" data-filter="lighting" role="tab" aria-selected="false">Lighting <span class="pill-count">1</span></button>
-              <button class="filter-pill" type="button" data-filter="objects" role="tab" aria-selected="false">Horology <span class="pill-count">1</span></button>
-            </div>
+          <div class="filter-group" role="tablist" aria-label="Filter projects by discipline">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-pill" data-filter="architecture" role="tab" aria-selected="false">Architecture</button>
+            <button class="filter-pill" data-filter="interiors" role="tab" aria-selected="false">Interiors</button>
+            <button class="filter-pill" data-filter="objects" role="tab" aria-selected="false">Objects</button>
           </div>
         </div>
 
         <div class="works-grid" id="worksGrid">
-          <!-- Cards populated dynamically by app.js for clean filtering, live clock artwork & modal binding -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Material Library -->
-    <section class="section materials-section" id="materials">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">III. MATERIALITY ATELIER</span>
-          <h2 class="section-title">Touch &amp; <em>Patina</em> Library</h2>
-        </div>
-
-        <div class="materials-stage reveal">
-          <div class="material-selector" role="tablist" aria-label="Choose a signature material">
-            <button class="material-tab is-active" type="button" data-material="travertine" role="tab" aria-selected="true">
-              <span class="swatch-dot swatch-travertine"></span>
-              <span class="material-tab-text">
-                <strong>Roman Travertine</strong>
-                <span>Tivoli Quarry · Honed Matte</span>
-              </span>
-              <span class="material-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <button class="material-tab" type="button" data-material="walnut" role="tab" aria-selected="false">
-              <span class="swatch-dot swatch-walnut"></span>
-              <span class="material-tab-text">
-                <strong>Smoked European Walnut</strong>
-                <span>Bavaria · Hand-Oiled Satin</span>
-              </span>
-              <span class="material-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <button class="material-tab" type="button" data-material="brass" role="tab" aria-selected="false">
-              <span class="swatch-dot swatch-brass"></span>
-              <span class="material-tab-text">
-                <strong>Unlacquered Antique Brass</strong>
-                <span>Brescia Foundry · Brushed</span>
-              </span>
-              <span class="material-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <button class="material-tab" type="button" data-material="basalt" role="tab" aria-selected="false">
-              <span class="swatch-dot swatch-basalt"></span>
-              <span class="material-tab-text">
-                <strong>Obsidian Basalt</strong>
-                <span>Mount Etna · Flamed Stone</span>
-              </span>
-              <span class="material-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <div class="material-preview-card" id="materialPreview">
-            <div class="material-plate swatch-travertine" id="materialPlate">
-              <div class="plate-overlay-meta">
-                <span id="matCode">SPECIMEN · TRV-01</span>
-                <span id="matOrigin">TIVOLI, ITALY</span>
+          <!-- Card 1 (Featured Large) -->
+          <article class="work-card work-card-featured reveal" data-category="architecture" data-project="villa-solis" tabindex="0">
+            <div class="work-media">
+              <img src="assets/hero-pavilion.jpg" alt="Villa Solis Pavilion overlooking a calm reflecting pool" loading="lazy" />
+              <span class="work-badge glass mono">Architecture · 2026</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta mono">
+                <span>LUGANO, SWITZERLAND</span>
+                <span>640 M²</span>
               </div>
-              <div class="plate-grain"></div>
+              <h3 class="work-title serif">Villa Solis Pavilion</h3>
+              <p class="work-excerpt">
+                A serene lakeside colonnade pairing hand-dressed limestone arches with ultra-thin steel glazing and a still reflecting basin.
+              </p>
+              <span class="work-link">View Architectural Dossier →</span>
             </div>
-            <div class="material-details">
-              <span class="material-category" id="matCategory">SEDIMENTARY LIMESTONE</span>
-              <h3 id="matName">Roman Travertine</h3>
-              <p id="matDesc">Cut vein-first from historic Tivoli beds and left unfilled to celebrate natural mineral pores. Warm ivory strata diffuse harsh daylight into a soft museum glow.</p>
-              <dl class="material-specs">
-                <div>
-                  <dt>Finish</dt>
-                  <dd id="matFinish">Velvet Honed, Open Pore</dd>
-                </div>
-                <div>
-                  <dt>Aging Profile</dt>
-                  <dd id="matAging">Mellows to warm parchment over 10+ yrs</dd>
-                </div>
-                <div>
-                  <dt>Ideal Pairing</dt>
-                  <dd id="matPairing">Brushed Antique Brass &amp; Cream Bouclé</dd>
-                </div>
-              </dl>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="work-card reveal reveal-delay-1" data-category="interiors" data-project="casa-brera" tabindex="0">
+            <div class="work-media">
+              <img src="assets/gallery-interior.jpg" alt="Casa Brera interior with Venetian plaster walls and sculptural travertine table" loading="lazy" />
+              <span class="work-badge glass mono">Interiors · 2025</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta mono">
+                <span>MILAN, ITALY</span>
+                <span>310 M²</span>
+              </div>
+              <h3 class="work-title serif">Casa Brera Gallery</h3>
+              <p class="work-excerpt">
+                Restoration of a 19th-century Milanese residence into a tranquil private salon of lime plaster, fluted oak, and sculpted stone.
+              </p>
+              <span class="work-link">View Architectural Dossier →</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="work-card reveal reveal-delay-2" data-category="objects" data-project="monolith-edition" tabindex="0">
+            <div class="work-media">
+              <img src="assets/materials-study.jpg" alt="Monolith Edition architectural hardware and natural stone study" loading="lazy" />
+              <span class="work-badge glass mono">Objects · 2026</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta mono">
+                <span>ZURICH ATELIER</span>
+                <span>EDITION OF 25</span>
+              </div>
+              <h3 class="work-title serif">Monolith Hardware &amp; Stone</h3>
+              <p class="work-excerpt">
+                A tactile architectural collection of cast aged-brass levers, honed Carrara plinths, and smoked oak joinery details.
+              </p>
+              <span class="work-link">View Architectural Dossier →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="section section-tinted" id="philosophy">
+      <div class="container">
+        <div class="philosophy-layout">
+          <div class="philosophy-intro reveal">
+            <span class="section-index mono">02 / MANIFESTO</span>
+            <h2 class="section-title">The Architecture of <em>Stillness</em></h2>
+            <p class="philosophy-quote serif">
+              “True modernity is never loud. It borrows the quiet permanence of classical proportion and strips away everything that does not serve light, touch, and human calm.”
+            </p>
+            <div class="signature-row">
+              <span class="signature-line"></span>
+              <span class="mono">ELENA VANCE · FOUNDING PRINCIPAL</span>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-card reveal">
+              <span class="pillar-roman serif">I.</span>
+              <h3 class="pillar-title">Classical Proportion</h3>
+              <p class="pillar-text">
+                Every ceiling height, threshold, and colonnade is calibrated to golden ratios that instinctively put the body at ease.
+              </p>
+            </div>
+
+            <div class="pillar-card reveal reveal-delay-1">
+              <span class="pillar-roman serif">II.</span>
+              <h3 class="pillar-title">Honest Materiality</h3>
+              <p class="pillar-text">
+                Unsealed travertine, lime plaster, solid timber, and living bronze—materials chosen to deepen in patina rather than wear out.
+              </p>
+            </div>
+
+            <div class="pillar-card reveal reveal-delay-2">
+              <span class="pillar-roman serif">III.</span>
+              <h3 class="pillar-title">Choreographed Light</h3>
+              <p class="pillar-text">
+                We model daylight across all four seasons so every wall becomes a quiet sundial from dawn mist to golden hour.
+              </p>
+            </div>
+
+            <div class="pillar-card reveal reveal-delay-3">
+              <span class="pillar-roman serif">IV.</span>
+              <h3 class="pillar-title">Contemporary Precision</h3>
+              <p class="pillar-text">
+                Invisible climate control, acoustic serenity, and razor-fine structural tolerances concealed effortlessly within classical warmth.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Journal / Monograph Section -->
-    <section class="section journal-section" id="journal">
+    <!-- Interactive Materiality Studio -->
+    <section class="section" id="materials">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-index">IV. MONOGRAPHS &amp; EXHIBITIONS</span>
-          <h2 class="section-title">Notes from the <em>Journal</em></h2>
-        </div>
-
-        <div class="journal-list reveal">
-          <article class="journal-row" data-article="geometry-of-light" tabindex="0" role="button">
-            <span class="journal-date">DEC 2026</span>
-            <h3 class="journal-heading">The Quiet Geometry of Mediterranean Daylight</h3>
-            <span class="journal-tag">Architecture Essay</span>
-            <span class="journal-read">Read Essay ↗</span>
-          </article>
-
-          <article class="journal-row" data-article="venice-pavilion" tabindex="0" role="button">
-            <span class="journal-date">OCT 2026</span>
-            <h3 class="journal-heading">Inside Our Travertine Sound Pavilion at the Biennale</h3>
-            <span class="journal-tag">Exhibition</span>
-            <span class="journal-read">Read Essay ↗</span>
-          </article>
-
-          <article class="journal-row" data-article="horology-craft" tabindex="0" role="button">
-            <span class="journal-date">AUG 2026</span>
-            <h3 class="journal-heading">Why We Still Hand-Finish Invisible Brass Mechanisms</h3>
-            <span class="journal-tag">Craft Monograph</span>
-            <span class="journal-read">Read Essay ↗</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Private Consultation & Live World Studios -->
-    <section class="section inquire-section" id="inquire">
-      <div class="container inquire-grid">
-        <div class="inquire-info reveal">
-          <span class="section-index">V. PRIVATE COMMISSIONS</span>
-          <h2 class="section-title">Begin a Quiet <em>Dialogue</em>.</h2>
-          <p class="inquire-lead">
-            Whether commissioning a private residence, specifying collectible lighting, or requesting physical material samples, our directors respond within one business day.
+          <div>
+            <span class="section-index mono">03 / THE ATELIER TABLE</span>
+            <h2 class="section-title">Interactive <em>Material</em> Palette</h2>
+          </div>
+          <p class="section-desc">
+            Select a curated architectural pairing below to inspect its tonal balance, tactile finish, and recommended spatial application.
           </p>
+        </div>
 
-          <div class="studio-clocks">
-            <div class="studio-card">
-              <div class="studio-top">
-                <strong>Milan</strong>
-                <span class="studio-status" data-tz-status="Europe/Rome">Open</span>
+        <div class="material-studio reveal">
+          <div class="material-selector" role="radiogroup" aria-label="Material Palette Presets">
+            <button class="mat-option active" data-palette="travertine" type="button">
+              <span class="mat-dot" style="background: linear-gradient(135deg, #e5dac7, #9c7444);"></span>
+              <span class="mat-option-info">
+                <strong>Roman Travertine &amp; Bronze</strong>
+                <span class="mono">WARM MINERAL · CLASSIC</span>
+              </span>
+            </button>
+
+            <button class="mat-option" data-palette="oak" type="button">
+              <span class="mat-dot" style="background: linear-gradient(135deg, #c9b99b, #5e4733);"></span>
+              <span class="mat-option-info">
+                <strong>Smoked Oak &amp; Raw Linen</strong>
+                <span class="mono">ORGANIC TEXTILE · SERENE</span>
+              </span>
+            </button>
+
+            <button class="mat-option" data-palette="carrara" type="button">
+              <span class="mat-dot" style="background: linear-gradient(135deg, #eceef0, #36393e);"></span>
+              <span class="mat-option-info">
+                <strong>Carrara Marble &amp; Obsidian</strong>
+                <span class="mono">HIGH CONTRAST · MODERN</span>
+              </span>
+            </button>
+
+            <button class="mat-option" data-palette="plaster" type="button">
+              <span class="mat-dot" style="background: linear-gradient(135deg, #dfd2c3, #b58d58);"></span>
+              <span class="mat-option-info">
+                <strong>Venetian Plaster &amp; Brass</strong>
+                <span class="mono">LUMINOUS HAND-TROWELED</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="material-preview" id="materialPreview">
+            <div class="preview-header">
+              <div>
+                <span class="mono preview-code" id="matCode">PALETTE 01 · ITALIAN QUARRY</span>
+                <h3 class="preview-title serif" id="matTitle">Roman Travertine &amp; Aged Bronze</h3>
               </div>
-              <p>Via Brera 28, 20121</p>
-              <time class="studio-time" data-tz="Europe/Rome">--:--:--</time>
+              <span class="preview-temp mono" id="matTemp">2700K WARM LIGHT</span>
             </div>
 
-            <div class="studio-card">
-              <div class="studio-top">
-                <strong>Zürich</strong>
-                <span class="studio-status" data-tz-status="Europe/Zurich">Open</span>
-              </div>
-              <p>Talstrasse 64, 8001</p>
-              <time class="studio-time" data-tz="Europe/Zurich">--:--:--</time>
+            <div class="swatch-strip" id="swatchStrip">
+              <!-- Populated dynamically by JS -->
             </div>
 
-            <div class="studio-card">
-              <div class="studio-top">
-                <strong>Tokyo</strong>
-                <span class="studio-status" data-tz-status="Asia/Tokyo">Open</span>
+            <p class="preview-notes" id="matNotes">
+              Honed open-pore travertine slabs absorb glare while patinated bronze reveals crisp architectural shadow lines. Ideal for sun-drenched galleries, colonnades, and quiet foyers.
+            </p>
+
+            <div class="preview-specs">
+              <div class="spec-box">
+                <span class="mono spec-label">TACTILE FINISH</span>
+                <span class="spec-val" id="matFinish">Honed Matte &amp; Hand-Waxed</span>
               </div>
-              <p>Minami-Aoyama 5-7</p>
-              <time class="studio-time" data-tz="Asia/Tokyo">--:--:--</time>
+              <div class="spec-box">
+                <span class="mono spec-label">ACOUSTIC PROFILE</span>
+                <span class="spec-val" id="matAcoustic">Balanced Resonance (NRC 0.42)</span>
+              </div>
+              <div class="spec-box">
+                <span class="mono spec-label">PATINA HORIZON</span>
+                <span class="spec-val" id="matPatina">50+ Years Living Finish</span>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <form class="inquire-form reveal" id="inquireForm" novalidate>
-          <div class="form-attached-dossier" id="formDossierNote" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span id="formDossierText">0 saved works attached to this inquiry.</span>
-          </div>
+    <!-- Press & Editorial Recognition -->
+    <section class="section section-tinted" id="journal">
+      <div class="container">
+        <div class="press-box reveal">
+          <span class="section-index mono">04 / CRITICAL ACCLAIM</span>
+          <blockquote class="press-quote serif" id="pressQuote">
+            “Atelier Aurelia achieves the rarest balancing act in contemporary architecture: rooms that feel freshly invented today, yet utterly eternal a century from now.”
+          </blockquote>
+          <div class="press-author mono" id="pressAuthor">ARCHITECTURAL DIGEST · ANNUAL AD100 MONOGRAPH</div>
 
-          <div class="form-row-2">
-            <div class="field">
-              <label for="clientName">Full Name</label>
-              <input type="text" id="clientName" name="name" placeholder="Elena Rostova" required />
-            </div>
-            <div class="field">
-              <label for="clientEmail">Email Address</label>
-              <input type="email" id="clientEmail" name="email" placeholder="elena@studio.com" required />
-            </div>
+          <div class="press-tabs" role="tablist" aria-label="Press Publications">
+            <button class="press-tab active" data-press="0" type="button">Architectural Digest</button>
+            <button class="press-tab" data-press="1" type="button">Wallpaper*</button>
+            <button class="press-tab" data-press="2" type="button">Monocle</button>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="field">
-            <label>Commission Scope</label>
-            <div class="scope-pills" id="scopePills">
-              <button type="button" class="scope-pill is-selected" data-scope="Architecture">Architecture</button>
-              <button type="button" class="scope-pill" data-scope="Bespoke Furniture">Bespoke Furniture</button>
-              <button type="button" class="scope-pill" data-scope="Lighting & Objects">Lighting &amp; Objects</button>
-              <button type="button" class="scope-pill" data-scope="Material Samples">Material Samples</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="clientStudio">Preferred Atelier</label>
-            <select id="clientStudio" name="studio">
-              <option value="Milan Flagship">Milan Flagship — Via Brera</option>
-              <option value="Zürich Studio">Zürich Studio — Talstrasse</option>
-              <option value="Tokyo Salon">Tokyo Salon — Minami-Aoyama</option>
-              <option value="Private Video Consultation">Private Video Consultation</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="clientMessage">Project Notes</label>
-            <textarea id="clientMessage" name="message" rows="4" placeholder="Share a brief overview of your space, timeline, or pieces of interest..." required></textarea>
-          </div>
-
-          <div class="form-footer">
-            <span class="form-privacy">Private &amp; confidential. No newsletters unless requested.</span>
-            <button type="submit" class="btn btn-primary">
-              <span>Send Inquiry</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M5 12h14M13 5l7 7-7 7"></path>
-              </svg>
-            </button>
-          </div>
-        </form>
+    <!-- Closing CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-card reveal">
+          <span class="mono eyebrow-center">ACCEPTING SELECT COMMISSIONS · 2026 / 2027</span>
+          <h2 class="cta-title serif">Begin a Quietly <em>Extraordinary</em> Space.</h2>
+          <p class="cta-sub">
+            Whether a private sanctuary, cultural pavilion, or bespoke interior restoration, our partners review every brief personally.
+          </p>
+          <button class="btn btn-primary btn-lg" id="ctaConsultBtn" type="button">
+            Schedule a Private Consultation
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Classic Swiss-Grid Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <span class="footer-wordmark">AURELIA</span>
-          <p>Architecture, collectible objects, and material research across Milan, Zürich, and Tokyo.</p>
-        </div>
-
-        <div class="footer-cols">
-          <div>
-            <h4>Navigation</h4>
-            <ul>
-              <li><a href="#manifesto">Philosophy</a></li>
-              <li><a href="#collection">Collection</a></li>
-              <li><a href="#materials">Material Library</a></li>
-              <li><a href="#journal">Journal</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Ateliers</h4>
-            <ul>
-              <li><span>Milan · +39 02 5550 1928</span></li>
-              <li><span>Zürich · +41 44 555 2026</span></li>
-              <li><span>Tokyo · +81 3 5550 4812</span></li>
-              <li><a href="#inquire">atelier@aurelia-design.example</a></li>
-            </ul>
-          </div>
-        </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">ATELIER AURELIA</div>
+        <p class="footer-tagline">
+          Architecture, Interior Architecture &amp; Bespoke Objects.<br />
+          Rooted in classical craft, shaped for modern living.
+        </p>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 AURELIA ATELIER. Classic Proportion · Modern Clarity.</span>
-        <a href="#top" class="back-to-top">Back to Top ↑</a>
+      <div class="footer-col">
+        <h4 class="mono footer-heading">ATELIERS</h4>
+        <ul class="footer-list">
+          <li>Talstrasse 82, 8001 Zurich</li>
+          <li>Via Solferino 18, 20121 Milan</li>
+          <li>Nakagyo-ku, Kyoto 604-8006</li>
+        </ul>
       </div>
+
+      <div class="footer-col">
+        <h4 class="mono footer-heading">NAVIGATION</h4>
+        <ul class="footer-list">
+          <li><a href="#works">Selected Works</a></li>
+          <li><a href="#philosophy">Manifesto</a></li>
+          <li><a href="#materials">Materiality Studio</a></li>
+          <li><a href="#journal">Press &amp; Honors</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="mono footer-heading">DIRECT</h4>
+        <ul class="footer-list">
+          <li>studio@atelier-aurelia.example</li>
+          <li>+41 44 580 19 98</li>
+          <li><button class="text-btn" id="backToTopBtn" type="button">Back to top ↑</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom mono">
+      <span>© 2026 ATELIER AURELIA. ALL RIGHTS RESERVED.</span>
+      <span>CLASSIC &amp; MODERN EDITORIAL EDITION</span>
     </div>
   </footer>
 
-  <!-- Specimen Inspector / Essay Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" hidden aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M18 6L6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-      <div class="modal-content" id="modalContent"></div>
+  <!-- Project Dossier Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="icon-close" id="closeModalBtn" type="button" aria-label="Close project details">✕</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <span class="mono modal-meta" id="modalMeta"></span>
+        <h3 class="serif modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalInquireBtn" type="button">Commission Similar Work →</button>
+          <button class="btn btn-ghost" id="modalCloseSecondary" type="button">Return to Portfolio</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Saved Dossier Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden aria-hidden="true">
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <!-- Consultation Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="consultDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
       <div class="drawer-header">
         <div>
-          <span class="section-index">PERSONAL SELECTION</span>
-          <h3 id="drawerTitle">Saved Dossier</h3>
+          <span class="mono eyebrow-small">PRIVATE BRIEF</span>
+          <h3 class="serif drawer-title" id="drawerTitle">Commission Inquiry</h3>
         </div>
-        <button class="modal-close" id="drawerCloseBtn" type="button" aria-label="Close dossier">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
+        <button class="icon-close" id="closeDrawerBtn" type="button" aria-label="Close inquiry drawer">✕</button>
+      </div>
+
+      <form id="consultForm" class="consult-form">
+        <div class="form-field">
+          <label for="clientName" class="mono">FULL NAME</label>
+          <input id="clientName" name="name" type="text" placeholder="e.g. Clara Beaumont" required />
+        </div>
+
+        <div class="form-field">
+          <label for="clientEmail" class="mono">EMAIL ADDRESS</label>
+          <input id="clientEmail" name="email" type="email" placeholder="clara@domain.com" required />
+        </div>
+
+        <div class="form-field">
+          <label class="mono">PROJECT DISCIPLINE</label>
+          <div class="choice-pills">
+            <label class="choice-pill">
+              <input type="radio" name="discipline" value="Private Residence" checked />
+              <span>Private Residence</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="discipline" value="Bespoke Interior" />
+              <span>Bespoke Interior</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="discipline" value="Cultural Pavilion" />
+              <span>Cultural Pavilion</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="clientNotes" class="mono">LOCATION &amp; VISION</label>
+          <textarea id="clientNotes" name="notes" rows="4" placeholder="Share your site location, desired atmosphere, and approximate timeline..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Submit Private Brief →
         </button>
-      </div>
+      </form>
 
-      <div class="drawer-body" id="drawerBody"></div>
-
-      <div class="drawer-footer">
-        <button class="btn btn-ghost btn-sm" id="clearDossierBtn" type="button">Clear All</button>
-        <button class="btn btn-primary btn-sm" id="inquireDossierBtn" type="button">Inquire About Saved Works</button>
+      <div id="consultSuccess" class="consult-success" hidden>
+        <div class="success-seal serif">A</div>
+        <span class="mono success-ref" id="successRef">DOSSIER REF · AA-0000</span>
+        <h4 class="serif success-title">Brief Received with Care</h4>
+        <p class="success-text">
+          Thank you, <span id="successName"></span>. A senior partner in Zurich will review your <span id="successDiscipline"></span> inquiry and respond within 48 hours.
+        </p>
+        <button type="button" class="btn btn-ghost btn-full" id="resetConsultBtn">Send Another Inquiry</button>
       </div>
-    </aside>
+    </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
